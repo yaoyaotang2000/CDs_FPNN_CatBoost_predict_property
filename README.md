@@ -58,13 +58,6 @@ The FPNN encodes each precursor with 167 MACCS keys and 512 Avalon bits. Each 67
 
 Each branch uses five fitted members in the full model. The final property estimate is the arithmetic mean of the FPNN and CatBoost branch means. The archived checkpoints include the target scaler and the feature order for the fitted models.
 
-## Model evaluation
-
-```console
-python scripts/success1_repeated_cv_generated_features.py
-```
-
-This command compares FPNN, CatBoost and three FPNN/CatBoost mixtures (30/70, 50/50 and 70/30) on the 145 successful initial recipes, with the same 3 × 5 random cross-validation folds for all models. Outputs include held-out predictions, fold-level metrics and summaries under `outputs/random_cv/`. Selected features and architecture were informed by development data. Table S21 tests the fixed model under separate random and precursor-pair holdouts. Its script and archived pooled metrics are listed below.
 
 ## Success-constrained BO–UCB
 
@@ -88,31 +81,6 @@ python scripts/03_ax_bo_search_cycle.py --cycle 1
 
 Stopping is evaluated per target color once a measured emission has reached its search window. The final settings use a ceiling of 16 cycles and a patience of four cycles after at least three completed cycles. An improvement must exceed the greater of 0.02 score units and 3% of the previous best. The paper's retrospective stopping tables apply the evaluation windows to the measured endpoints. The additional seventh yellow measurement lies outside the 33-row cohort.
 
-## Sensitivity and robustness analyses
-
-
-
-### Paper figures and additional review analyses
-
-
-The new review calculations write to `outputs/revision/`. The numerical results supplied with the manuscript are in `results/revision/`. Some original development scripts in `validation/` write to their own output directories or regenerate feature lists. Use a separate checkout when repeating feature selection.
-
-## Installation
-
-Use Python 3.10. The verification environment used Python 3.10.16 on Windows. Run these commands from the repository root.
-
-```console
-python -m venv .venv
-```
-
-Activate with `.venv\Scripts\activate` on Windows or `source .venv/bin/activate` on macOS/Linux, then run:
-
-```console
-python -m pip install -r requirements.txt
-python run_cycle.py predict
-```
-
-Open the notebook with `python -m jupyterlab closed_loop.ipynb`. The saved-checkpoint example and endpoint statistics provide quick numerical checks. Full refits and independent searches take longer and can vary across hardware and software builds.
 
 ## Reproducibility notes
 
