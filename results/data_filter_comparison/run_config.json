@@ -1,0 +1,39 @@
+{
+  "production_02_script": "./02_train_fp_catboost_cycle_success_selected_features.py",
+  "expanded_training_file": "",
+  "initial_training_file": "./data/output_with_molar_amount_pubchem.xlsx",
+  "observed_history_file": "./data/observed_history.xlsx",
+  "smiles_path": "./data/compound_smiles.xlsx",
+  "output_dir": "./success_filter_comparison",
+  "n_repeats": 3,
+  "n_splits": 5,
+  "split_seeds": [
+    42,
+    2024,
+    3407
+  ],
+  "model_seeds": [
+    42,
+    2024,
+    3407,
+    777,
+    1024
+  ],
+  "nn_epochs": 300,
+  "nn_lr": 0.002,
+  "nn_weight_decay": 0.0001,
+  "nn_batch_size": 64,
+  "nn_grad_clip": 1.0,
+  "cb_iterations": 2000,
+  "cb_learning_rate": 0.05,
+  "cb_depth": 4,
+  "cb_l2_leaf_reg": 5.0,
+  "cb_random_strength": 1.0,
+  "cb_subsample": 0.9,
+  "success_threshold": 0.5,
+  "success_stokes_cutoff_nm": 80.0,
+  "success_qy_cutoff_pct": 4.0,
+  "ensemble_fpnn_weight": 0.5,
+  "ensemble_catboost_weight": 0.5,
+  "random_seed": 42
+}

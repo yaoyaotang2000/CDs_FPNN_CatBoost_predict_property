@@ -4,7 +4,6 @@ __pycache__/
 .venv/
 /outputs/*
 !/outputs/.gitkeep
-/data/observed_history.*
 catboost_info/
 ~$*
 .DS_Store

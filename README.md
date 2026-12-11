@@ -21,35 +21,36 @@ Code and numerical data for *Ensemble Learning-Driven Closed-Loop Optimization f
 
 ```text
 .
-├── closed_loop.ipynb                  Jupyter entry point
+├── workflow/
+│   ├── AX_Bo_cycle_optimation.ipynb  current Ax/BO closed-loop notebook
+│   └── stages.py                     reusable stages for the command-line workflow
+├── script/                           current feature-generation and selection scripts
+│   ├── catboost_feature_generate.py
+│   └── independent_success_feature_selection.py
+├── analysis/                         current model, ablation, sensitivity and BO benchmarks
+├── data/
+│   ├── output_with_molar_amount_pubchem.xlsx  initial labeled experiments
+│   ├── observed_history.xlsx                  observed closed-loop history
+│   ├── compound_smiles.xlsx                   compound names and SMILES
+│   └── validation.csv                         prospective validation endpoints
+├── feature_list/                     selected property and success-classifier features
+├── model/model.py                    FPNN and ensemble model definitions
+├── results/                          archived tables, metrics and figures from the analyses
+├── closed_loop.ipynb                 compact reproducibility notebook
 ├── run_cycle.py                      prediction and complete-cycle commands
-├── scripts/
-│   ├── 01_update_training_data_from_history.py
-│   ├── 02_train_fp_catboost_cycle.py
-│   ├── 03_ax_bo_search_cycle.py
-│   ├── success1_repeated_cv_generated_features.py
-│   ├── weight_sensitivity_success_filtered_3runs.py
-│   ├── analyze_history_pareto_hv.py
-│   ├── explain_fpnn_catboost_ensemble.py
-│   ├── fp_process_encoder_ablation_learning_curve.py
-│   └── fp_encoder_dimension_ablation_ensemble.py
-├── data/                             initial experiments, structures and validation endpoints
-├── cd_catboost_feature_selection/    ordered feature lists for the three properties
-├── success_feature_selection_independent/  classifier feature list
-├── model/                            model.py and package initializer
-├── workflow/                         handoff between the three numbered stages
-├── checkpoints/                      cycle-1 and cycle-17 fitted ensembles and scalers
-├── cd_cv_outputs/                    descriptor workbook used in the validation analyses
+├── scripts/                          numbered release workflow and supporting analyses
+├── validation/                       independent comparisons and original model variants
+├── checkpoints/                      cycle-1 and cycle-17 fitted models and scalers
+├── cd_catboost_feature_selection/    original ordered property-feature lists
+├── success_feature_selection_independent/  original success-classifier feature list
+├── cd_cv_outputs/                    descriptor workbook used in validation
 ├── feature_inputs/                   initial-data feature matrix
-├── validation/                       independent comparisons and their original model variants
-├── analysis/                         calculations added for peer review
-├── results/                          archived numerical evidence for the paper
-├── outputs/                          generated when running the documented entry points
-├── requirements.txt
-└── UPLOAD_MANIFEST.csv                paths, byte sizes and SHA-256 checksums
+├── outputs/                          generated outputs from documented entry points
+├── requirements.txt                  Python dependencies
+└── UPLOAD_MANIFEST.csv               release paths, sizes and SHA-256 checksums
 ```
 
-The numbered entry points in `scripts/` contain the update, fit and search code extracted from the experimental notebook. The similarly named `02` and `03` files in `validation/` are the versions used in separate validation studies. Their callers explicitly load those versions.
+The latest analysis snapshot is organized around `workflow/AX_Bo_cycle_optimation.ipynb`, the two scripts in `script/`, the model definitions in `model/model.py`, and the study-specific programs in `analysis/`. Their selected inputs are stored in `feature_list/`, while the corresponding numerical outputs and figures are archived under `results/`. The `scripts/`, `validation/`, `checkpoints/`, and related release directories are retained to reproduce the complete staged workflow and the supplementary validation analyses documented below.
 
 ## Data
 
