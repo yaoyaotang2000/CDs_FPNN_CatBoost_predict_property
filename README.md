@@ -69,7 +69,7 @@ The final configuration calls Ax managed optimization with 200 trials per run, f
 
 ## Closed-loop update and stopping
 
-Start with **[closed_loop.ipynb](closed_loop.ipynb)** after installing the dependencies below. The same three computational stages can be run individually from `scripts/`.
+Start with **[closed_loop.ipynb](closed_loop.ipynb)** after installing the dependencies below. The same three computational stages can be run individually from `script/`.
 
 For the initial cycle, execute these commands in order. Steps 02 and 03 automatically select the latest prepared run. Supply the printed directory using `--run-dir` to choose a specific run.
 
